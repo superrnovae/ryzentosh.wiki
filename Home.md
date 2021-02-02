@@ -1,15 +1,19 @@
 # Fix Discord Crash
 
 **Method - 1:**   
-<pre><code>mv /Applications/Discord.app/Contents/MacOS/Discord /Applications/Discord.app/Contents/MacOS/Discord_exec   
+``` 
+mv /Applications/Discord.app/Contents/MacOS/Discord /Applications/Discord.app/Contents/MacOS/Discord_exec   
 sysctl -n machdep.cpu.brand_string | grep FX > /dev/null 2>&1  
 x=$(echo $(( $? != 0 ? 5 : 4 )))   
 echo "MKL_DEBUG_CPU_TYPE=$x \$(dirname \"\$0\")/Discord_exec" >/Applications/Discord.app/Contents/MacOS/Discord   
-chmod +x /Applications/Discord.app/Contents/MacOS/Discord</code></pre>
+chmod +x /Applications/Discord.app/Contents/MacOS/Discord
+``` 
 
 **Revert Method - 1:**   
-<pre><code>rm -rf /Applications/Discord.app/Contents/MacOS/Discord
-mv /Applications/Discord.app/Contents/MacOS/Discord_exec /Applications/Discord.app/Contents/MacOS/Discord</code></pre>  
+``` 
+rm -rf /Applications/Discord.app/Contents/MacOS/Discord
+mv /Applications/Discord.app/Contents/MacOS/Discord_exec /Applications/Discord.app/Contents/MacOS/Discord
+``` 
 
 **Method - 2:**   
 ```
@@ -39,11 +43,13 @@ launchctl load ${AGENT} >/dev/null 2>&1
 launchctl start ${AGENT} >/dev/null 2>&1
 ```     
  
-**Revert Method - 2:**   
-<pre><code>AGENT=~/Library/LaunchAgents/environment.plist   
+**Revert Method - 2:**
+```   
+AGENT=~/Library/LaunchAgents/environment.plist   
 launchctl stop ${AGENT} > /dev/null 2>&1   
 launchctl unload ${AGENT} > /dev/null 2>&1   
-rm -rf $AGENT</code></pre>     
+rm -rf $AGENT
+```      
 
 **NOTE:** METHOD-2 Requires reboot to take effect.   
 **CREDITS:** XLNC at AMD-OSX [discord server](https://discord.com/invite/EfCYAJW)
